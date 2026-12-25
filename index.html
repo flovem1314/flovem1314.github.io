@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <meta name="format-detection" content="telephone=no">
 <title>宝宝乐园</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="wrap">
@@ -81,8 +81,9 @@
         <div class="dcn" id="ldName"></div>
         <div class="den" id="ldEn"></div>
       </div>
-      <div class="row">
+      <div class="row row3">
         <button onclick="learnPrev()">← 上一个</button>
+        <button onclick="learnBack()">返回列表</button>
         <button class="solid" onclick="learnNext()">下一个 →</button>
       </div>
     </div>
@@ -136,28 +137,29 @@
     <div class="top">
       <button class="tb" onclick="nav('home')">← 首页</button>
       <div class="tmid">点点变魔法</div>
-      <button class="tb" onclick="flash()">清屏</button>
+      <button class="tb" onclick="magicClearNow()">清屏</button>
     </div>
     <div class="magic" id="magicBoard" onclick="magicTap(event)">
       <div class="hintx" id="magicHint">戳一下这里<br>会变出星星、爱心和小花</div>
     </div>
     <div class="row">
       <button onclick="magicClear()">再来一块白板</button>
-      <button class="solid" onclick="flash()">清屏</button>
+      <button class="solid" onclick="magicClearNow()">清屏</button>
     </div>
   </div>
 
 </div>
 <div id="flash"></div>
-<script src="icons1.js?v=5"></script>
-<script src="icons2.js?v=5"></script>
-<script src="icons3.js?v=5"></script>
-<script src="icons4.js?v=5"></script>
-<script src="ic5.js?v=5"></script>
-<script src="ic6.js?v=5"></script>
-<script src="ic7.js?v=5"></script>
-<script src="ic8.js?v=5"></script>
-<script src="data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="icons1.js?v=6"></script>
+<script src="icons2.js?v=6"></script>
+<script src="icons3.js?v=6"></script>
+<script src="icons4.js?v=6"></script>
+<script src="ic5.js?v=6"></script>
+<script src="ic6.js?v=6"></script>
+<script src="ic7.js?v=6"></script>
+<script src="ic8.js?v=6"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="fix.js?v=6"></script>
 </body>
 </html>
