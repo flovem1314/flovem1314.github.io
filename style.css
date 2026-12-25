@@ -36,6 +36,7 @@ button.solid{background:#000;color:#fff;}
 .gd{position:absolute;left:0.6%;right:0.6%;font-size:0;}
 .gd-home{top:13.4%;bottom:1.2%;}
 .gd3{top:21.4%;bottom:1.2%;}
+.gd-egg{top:21.4%;bottom:12.5%;}
 .gd-list{top:21.4%;bottom:12.5%;}
 .gd-find{top:30.5%;bottom:29%;}
 .cell{display:inline-block;width:50%;height:33.333%;padding:4px;vertical-align:top;font-size:16px;}
@@ -91,6 +92,8 @@ button.solid{background:#000;color:#fff;}
 
 /* ---------- 认一认 ---------- */
 .gd3 .ibx img{height:104px;}
+.gd-egg .ibx img{height:96px;}
+.gd-egg .sub{font-size:11px;}
 .gd-list .ibx img{height:92px;}
 .dicon img{height:168px;}
 .dcn{font-size:30px;font-weight:bold;letter-spacing:4px;margin-top:4px;line-height:1.2;}
@@ -145,6 +148,8 @@ button.solid{background:#000;color:#fff;}
   .ccn{font-size:44px;}
   .ctip{font-size:18px;}
   .gd3 .ibx img{height:168px;}
+  .gd-egg .ibx img{height:164px;}
+  .gd-egg .sub{font-size:16px;}
   .gd-list .ibx img{height:150px;}
   .dicon img{height:248px;}
   .dcn{font-size:50px;}

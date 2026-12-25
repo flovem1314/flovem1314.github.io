@@ -1,5 +1,6 @@
 var S = {
   eggState:[0,0,0,0,0,0],
+  eggBase:0,
   cardCat:'all',
   cardIdx:0,
   stars:0,
@@ -61,10 +62,16 @@ function shuffle(a){
 }
 
 /* ============ 首页 ============ */
+function learnTotal(){
+  var n = 0;
+  for(var i=0;i<CATS.length;i++){ n += CATS[i].items.length; }
+  return n;
+}
+
 var MODS = [
-  {v:'egg',   k:'egg',      n:'孵动物蛋', s:'敲两下，看谁出来'},
+  {v:'egg',   k:'egg',      n:'孵动物蛋', s:EGG_ANIMALS.length + ' 只动物 · 敲两下'},
   {v:'card',  k:'bubble',   n:'亲子任务卡', s:'学说话 · 做动作'},
-  {v:'learn', k:'cat',      n:'认一认',    s:'6 大类 · 73 张图'},
+  {v:'learn', k:'cat',      n:'认一认',    s:CATS.length + ' 大类 · ' + learnTotal() + ' 张图'},
   {v:'find',  k:'hand',     n:'找谁呀',    s:'大人念，宝宝指'},
   {v:'go',    k:'firetruck',n:'嘀嘀出发',  s:'按喇叭，往前开'},
   {v:'magic', k:'star',     n:'点点变魔法', s:'随便戳，冒星星'}
@@ -83,30 +90,51 @@ function renderHome(){
   $('homeGrid').innerHTML = h;
 }
 
-/* ============ 1 孵动物蛋 ============ */
+/* ============ 1 孵动物蛋（66 只，一屏 6 个蛋，分批翻） ============ */
+function eggPages(){ return Math.ceil(EGG_ANIMALS.length / PER_PAGE); }
+
 function renderEggs(){
+  if(S.eggBase >= EGG_ANIMALS.length){ S.eggBase = 0; }
   var html = '';
-  for(var i=0;i<EGG_ANIMALS.length;i++){
-    var a = EGG_ANIMALS[i], st = S.eggState[i], inner = '';
+  for(var i=0;i<PER_PAGE;i++){
+    var gi = S.eggBase + i;
+    if(gi >= EGG_ANIMALS.length){
+      html += '<div class="cell"><div class="card"><div class="in"></div></div></div>';
+      continue;
+    }
+    var a = EGG_ANIMALS[gi], st = S.eggState[i], inner = '';
     if(st === 0){
       inner = '<div class="ibx">' + icon('egg') + '</div><div class="nm">点我敲一敲</div><div class="sub">谁在里面？</div>';
     } else if(st === 1){
       inner = '<div class="ibx">' + icon('eggCrack') + '</div><div class="nm">再敲一下</div><div class="sub">蛋壳裂开了</div>';
     } else {
-      inner = '<div class="ibx">' + icon(a.k) + '</div><div class="nm">' + a.n + '</div><div class="sub">' + a.sound + '</div>';
+      inner = '<div class="ibx">' + icon(a.k) + '</div><div class="nm">' + a.n + '</div>' +
+              '<div class="sub">' + a.en + '<br>' + a.s + '</div>';
     }
     html += '<div class="cell"><div class="card" onclick="tapEgg(' + i + ')"><div class="in">' + inner + '</div></div></div>';
   }
   $('eggGrid').innerHTML = html;
+  $('eggBanner').innerHTML = '第 ' + (Math.floor(S.eggBase / PER_PAGE) + 1) + '/' + eggPages() + ' 批 · 点蛋，敲一敲';
+}
+
+function eggBatch(d){
+  var n = eggPages();
+  var p = Math.floor(S.eggBase / PER_PAGE) + d;
+  if(p < 0){ p = n - 1; }
+  if(p >= n){ p = 0; }
+  S.eggBase = p * PER_PAGE;
+  S.eggState = [0,0,0,0,0,0];
+  renderEggs();
+  flash();
 }
 
 function tapEgg(i){
   var st = S.eggState[i];
   S.eggState[i] = (st < 2) ? st + 1 : 0;
   renderEggs();
-  var a = EGG_ANIMALS[i], now = S.eggState[i], txt;
+  var a = EGG_ANIMALS[S.eggBase + i], now = S.eggState[i], txt;
   if(now === 1){ txt = '蛋壳裂开啦！再敲一下，看看是谁'; }
-  else if(now === 2){ txt = a.n + '出来啦！' + a.sound; }
+  else if(now === 2){ txt = a.n + ' 出来啦！' + a.en + '，' + a.s; }
   else { txt = '再把' + a.n + '放回蛋里，敲一敲试试'; }
   var allOut = true;
   for(var j=0;j<S.eggState.length;j++){ if(S.eggState[j] !== 2){ allOut = false; } }
