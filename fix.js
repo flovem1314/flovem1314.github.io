@@ -1,7 +1,8 @@
-/* 宝宝乐园 · 修复补丁（v=6）
+/* 宝宝乐园 · 修复补丁（v=7）
    1. 车头朝向统一朝右
    2. 车名框改成可点的「车辆选择框」
    3. 魔法页清屏真正清掉图案
+   4. 老 Kindle 上点标题也能回首页（兜底）
 */
 (function(){
   /* 这批图里车头/作业面朝左的，显示时镜像一下，统一朝右 */
@@ -94,4 +95,15 @@
     magicClear();
     flash();
   };
+
+  /* ---------- 4 兜底：点标题条也能回首页 ---------- */
+  window.addEventListener('load', function(){
+    var ds = document.getElementsByTagName('div');
+    for(var i=0;i<ds.length;i++){
+      if(ds[i].className === 'tmid'){
+        ds[i].style.cursor = 'pointer';
+        ds[i].onclick = function(){ nav('home'); };
+      }
+    }
+  });
 })();
