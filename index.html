@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>宝宝乐园 · Kindle 版</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/flovem1314/babyfun-kindle@main/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 视图：首页 ===== -->
+  <div id="v-home" class="view">
+    <div class="home-head">
+      <div class="hh1">★ 宝宝乐园 ★</div>
+      <div class="hh2">Kindle 墨水屏版 · 6 个低幼互动小模块</div>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="card mod" onclick="nav('egg')">
+        <div class="num">1</div><div class="mtitle">孵动物蛋</div>
+        <div class="mdesc">敲两下蛋壳，看看谁在里面</div>
+      </div></div>
+      <div class="cell"><div class="card mod" onclick="nav('card')">
+        <div class="num">2</div><div class="mtitle">亲子任务卡</div>
+        <div class="mdesc">学说话叠词 + 一起做动作</div>
+      </div></div>
+      <div class="cell"><div class="card mod" onclick="nav('learn')">
+        <div class="num">3</div><div class="mtitle">认一认</div>
+        <div class="mdesc">6 大类 67 张黑白大图</div>
+      </div></div>
+      <div class="cell"><div class="card mod" onclick="nav('find')">
+        <div class="num">4</div><div class="mtitle">找谁呀</div>
+        <div class="mdesc">大人念名字，宝宝来指</div>
+      </div></div>
+      <div class="cell"><div class="card mod" onclick="nav('go')">
+        <div class="num">5</div><div class="mtitle">嘀嘀出发</div>
+        <div class="mdesc">12 种车船，按喇叭往前走</div>
+      </div></div>
+      <div class="cell"><div class="card mod" onclick="nav('magic')">
+        <div class="num">6</div><div class="mtitle">点点变魔法</div>
+        <div class="mdesc">随便戳，冒出星星和小花</div>
+      </div></div>
+    </div>
+    <div class="tips">
+      为墨水屏设计：纯黑白、大字大按钮、没有动画和渐变，点右上角「清屏」可以消掉残影。<br>
+      真正的主角是大人的声音——念出名字、学动物叫、陪着一起拍手，宝宝笑得最开心。
+    </div>
+  </div>
+
+  <!-- ===== 视图：孵动物蛋 ===== -->
+  <div id="v-egg" class="view hidden">
+    <div class="topbar">
+      <button class="tb-btn" onclick="nav('home')">← 首页</button>
+      <div class="tb-mid"><div class="tb-t">孵动物蛋</div><div class="tb-s">点两下，猜猜谁在里面</div></div>
+      <button class="tb-btn" onclick="flash()">清屏</button>
+    </div>
+    <div class="banner" id="eggBanner">敲一敲蛋壳，看看谁藏在里面</div>
+    <div class="grid" id="eggGrid"></div>
+    <div class="tips">玩法：宝宝用小手敲两下，蛋壳裂开 → 小动物出来。大人学它的叫声，宝宝会笑到打滚。</div>
+  </div>
+
+  <!-- ===== 视图：亲子任务卡 ===== -->
+  <div id="v-card" class="view hidden">
+    <div class="topbar">
+      <button class="tb-btn" onclick="nav('home')">← 返回</button>
+      <div class="tb-mid"><div class="tb-t">亲子任务卡</div><div class="tb-s">集满 6 星，换个熊抱</div></div>
+      <button class="tb-btn" onclick="flash()">清屏</button>
+    </div>
+    <div class="tabs">
+      <button id="tab-all" class="on" onclick="setCat('all')">全部卡片</button>
+      <button id="tab-speak" onclick="setCat('speak')">学说话（叠词）</button>
+      <button id="tab-act" onclick="setCat('act')">做动作</button>
+    </div>
+    <div class="bigcard">
+      <div class="stars" id="cardStars"></div>
+      <div id="cardIcon" class="cardicon"></div>
+      <div id="cardEn" class="carden"></div>
+      <div class="hr"></div>
+      <div id="cardCn" class="cardcn"></div>
+    </div>
+    <div class="tips center" id="cardTip">大人读一读，宝贝做一做</div>
+    <div class="row2">
+      <button onclick="nextCard(false)">换一张</button>
+      <button class="solid" onclick="nextCard(true)">做到了！下一张</button>
+    </div>
+  </div>
+
+  <!-- ===== 视图：认一认 ===== -->
+  <div id="v-learn" class="view hidden">
+    <div class="topbar">
+      <button class="tb-btn" onclick="nav('home')">← 首页</button>
+      <div class="tb-mid"><div class="tb-t">认一认</div><div class="tb-s">6 大类 · 67 张黑白大图</div></div>
+      <button class="tb-btn" onclick="flash()">清屏</button>
+    </div>
+
+    <div id="learnCats">
+      <div class="banner">选一个大类，点开图片看大图</div>
+      <div class="grid" id="learnCatGrid"></div>
+    </div>
+
+    <div id="learnListWrap" class="hidden">
+      <div class="banner" id="learnCatName">动物</div>
+      <div class="grid grid3" id="learnList"></div>
+      <div class="row2"><button onclick="learnBack()">← 换一类</button></div>
+    </div>
+
+    <div id="learnDetail" class="hidden">
+      <div class="bigcard">
+        <div id="ldIcon" class="bigicon"></div>
+        <div id="ldName" class="bigcn"></div>
+        <div id="ldEn" class="bigen"></div>
+      </div>
+      <div class="row2">
+        <button onclick="learnPrev()">← 上一个</button>
+        <button class="solid" onclick="learnNext()">下一个 →</button>
+      </div>
+      <div class="row2"><button onclick="learnClose()">返回列表</button></div>
+    </div>
+  </div>
+
+  <!-- ===== 视图：找谁呀 ===== -->
+  <div id="v-find" class="view hidden">
+    <div class="topbar">
+      <button class="tb-btn" onclick="nav('home')">← 首页</button>
+      <div class="tb-mid"><div class="tb-t">找谁呀</div><div class="tb-s">大人念名，宝宝来指</div></div>
+      <button class="tb-btn" onclick="flash()">清屏</button>
+    </div>
+    <div class="pillrow">
+      <div class="pc"><button id="fd2" class="on" onclick="setDiff(2)">2 选 1</button></div>
+      <div class="pc"><button id="fd3" onclick="setDiff(3)">3 选 1</button></div>
+      <div class="pc"><button onclick="findRound()">换一组</button></div>
+      <div class="pc"><button onclick="findScoreClear()">星星清零</button></div>
+    </div>
+    <div class="banner solidb" id="findBanner">找一找：小鸭</div>
+    <div class="grid" id="findGrid"></div>
+    <div class="tips" id="findTip">已经找到 0 个</div>
+  </div>
+
+  <!-- ===== 视图：嘀嘀出发 ===== -->
+  <div id="v-go" class="view hidden">
+    <div class="topbar">
+      <button class="tb-btn" onclick="nav('home')">← 首页</button>
+      <div class="tb-mid"><div class="tb-t">嘀嘀出发</div><div class="tb-s">点车车，往前开</div></div>
+      <button class="tb-btn" onclick="flash()">清屏</button>
+    </div>
+    <div class="pillrow" id="goChips"></div>
+    <div class="banner" id="goBanner">消防车呼噜呼噜，准备出发！</div>
+    <div class="scene">
+      <div class="road"></div>
+      <div class="flag"><svg class="ic" viewBox="0 0 100 100"><path d="M26 8 v84"/><path d="M26 14 h44 l-10 14 l10 14 h-44 z" fill="#000"/></svg></div>
+      <div class="veh" id="goVeh"></div>
+    </div>
+    <div class="dots" id="goDots"></div>
+    <div class="row2">
+      <button onclick="honk()">按喇叭</button>
+      <button class="solid" onclick="goAhead()">往前走 →</button>
+    </div>
+    <div class="tips">提示：直接点画面里的车，也会一步一步往前开哦。</div>
+  </div>
+
+  <!-- ===== 视图：点点变魔法 ===== -->
+  <div id="v-magic" class="view hidden">
+    <div class="topbar">
+      <button class="tb-btn" onclick="nav('home')">← 首页</button>
+      <div class="tb-mid"><div class="tb-t">点点变魔法</div><div class="tb-s">随便戳，星星冒出来</div></div>
+      <button class="tb-btn" onclick="flash()">清屏</button>
+    </div>
+    <div class="magic" id="magicBoard" onclick="magicTap(event)">
+      <div class="hintx" id="magicHint">戳一下这里 ✦<br>会变出星星、爱心和小花</div>
+    </div>
+    <div class="row2">
+      <button onclick="magicClear()">再来一块白板</button>
+      <button class="solid" onclick="flash()">清屏</button>
+    </div>
+    <div class="tips" id="magicCount">已经变出 0 个</div>
+  </div>
+
+</div>
+<div id="flash"></div>
+
+<script src="https://cdn.jsdelivr.net/gh/flovem1314/babyfun-kindle@main/data.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/flovem1314/babyfun-kindle@main/app.js"></script>
+</body>
+</html>
